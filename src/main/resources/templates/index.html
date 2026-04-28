@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<h2>Danh sách Tàu Vũ trụ</h2>
+
+<form th:action="@{/spacecraft}" method="get" style="margin-bottom: 15px;">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên, hãng...">
+    <button type="submit" class="btn">Tìm kiếm</button>
+    <a th:href="@{/spacecraft/create}" class="btn">Thêm mới</a>
+</form>
+
+<div th:if="${pageData.isEmpty()}">
+    <p style="color: red;">Hiện chưa có tàu vũ trụ nào trong cơ sở dữ liệu.</p>
+</div>
+
+<table class="table" th:if="${not pageData.isEmpty()} ">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên Tàu</th>
+        <th>Hãng Sản Xuất</th>
+        <th>Ngày Phóng</th>
+        <th>Hành Động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${pageData.content}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.manufacturer}"></td>
+        <td th:text="${#temporals.format(s.date, 'dd/MM/yyyy')}"></td>
+        <td>
+            <a th:href="@{/spacecraft/edit/{id}(id=${s.id})}">Sửa</a> |
+            <a th:href="@{/spacecraft/delete/{id}(id=${s.id})}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa tàu vũ trụ này?');">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="pagination" th:if="${pageData.totalPages > 1}">
+    <a th:if="${pageData.hasPrevious()}"
+       th:href="@{/spacecraft(page=${pageData.number - 1}, keyword=${keyword})}" class="btn">Trang trước</a>
+
+    <span th:text="'Trang ' + ${pageData.number + 1} + ' / ' + ${pageData.totalPages}"></span>
+
+    <a th:if="${pageData.hasNext()}"
+       th:href="@{/spacecraft(page=${pageData.number + 1}, keyword=${keyword})}" class="btn">Trang sau</a>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
